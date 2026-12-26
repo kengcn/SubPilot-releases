@@ -7,8 +7,9 @@ provider of your choice, using your own API key, or with a prepaid
 balance and no API key (Subscription mode, in the window). It runs on
 Windows as a window (`SubPilotGUI.exe`) and as a console program (`SubPilot.exe`).
 
-Version 0.11 adds Subscription mode; purchases are not open yet. Feedback is very
-welcome (see below).
+Version 0.11 adds Subscription mode: sign in with your email and buy a pack
+once, from USD 0.99 for about 3 films. It does not renew by itself. Feedback is
+very welcome (see below).
 
 ## Download
 
@@ -97,7 +98,7 @@ The SubPilot source code is not public.
 SubPilot 把英文字幕翻译成其他语言：可以使用你自己的 AI 服务 API key，也可以
 使用预付余额、不需要 API key（订阅模式，仅限窗口版）。它在 Windows 上有窗口版（`SubPilotGUI.exe`）和命令行版（`SubPilot.exe`）。
 
-0.11 版新增订阅模式，购买尚未开放。非常欢迎反馈（见下方"反馈"）。
+0.11 版新增订阅模式：用邮箱登录后一次性购买，0.99 美元起（约 3 部影片），不自动续费。非常欢迎反馈（见下方"反馈"）。
 
 ### 下载
 
