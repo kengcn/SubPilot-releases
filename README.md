@@ -3,10 +3,11 @@
 [中文说明](#中文说明)
 
 SubPilot translates English subtitles into other languages with an AI
-provider of your choice, using your own API key. It runs on Windows as
-a window (`SubPilotGUI.exe`) and as a console program (`SubPilot.exe`).
+provider of your choice, using your own API key, or with a prepaid
+balance and no API key (Subscription mode, in the window). It runs on
+Windows as a window (`SubPilotGUI.exe`) and as a console program (`SubPilot.exe`).
 
-Version 0.10 is an early preview for a few testers. Feedback is very
+Version 0.11 adds Subscription mode; purchases are not open yet. Feedback is very
 welcome (see below).
 
 ## Download
@@ -18,19 +19,21 @@ Get the latest zip from [Releases](https://github.com/kengcn/SubPilot-releases/r
 - **`SubPilot-<version>-windows-x64-standard.zip`**: smaller. Subtitle
   files work as is; for video files, add FFmpeg yourself.
 - **`SubPilot-<version>-windows-x64-cli-free.zip`**: the command-line
-  version alone, without a window. Start `SubPilot.exe` and follow the
-  `QUICKSTART.txt` in the zip; the steps below are for the other two.
+  version alone, Free mode only. No window, no account, nothing to buy.
+  Start `SubPilot.exe` and follow its own `QUICKSTART.txt`.
 
 The release page lists the SHA-256 of each zip. To check a download in
-PowerShell: `Get-FileHash .\SubPilot-0.10.1-windows-x64-ffmpeg.zip`
+PowerShell: `Get-FileHash .\SubPilot-0.11.0-windows-x64-ffmpeg.zip`
 
 ## You need
 
 - Windows 10 or 11, 64-bit.
-- An API key from Google Gemini, OpenAI, xAI Grok, DeepSeek or
+- For Free mode, an API key from Google Gemini, OpenAI, xAI Grok, DeepSeek or
   Anthropic Claude. The provider bills your key; some offer a free tier.
 
 ## Get started
+
+For `cli-free`, read the `QUICKSTART.txt` in its zip instead.
 
 1. Unzip the whole folder somewhere you can write to, for example
    `Documents\SubPilot`. Do not copy a program file on its own.
@@ -60,7 +63,9 @@ one first.
   at the end.
 - A malformed entry in a subtitle file is skipped; the rest is
   translated and the skipped lines are listed at the end.
-- Subtitle text is sent to the AI provider you choose. Your API key is
+- In Free mode, subtitle text is sent to the AI provider you choose. In
+  Subscription mode it goes to the SubPilot server, which passes it to
+  an AI provider and stores the translation. Your API key is
   stored in the `data` folder next to the programs; do not share or
   upload that folder.
 - When a task starts, SubPilot downloads its current model settings
@@ -89,10 +94,10 @@ The SubPilot source code is not public.
 
 ## 中文说明
 
-SubPilot 使用你自己的 AI 服务 API key，把英文字幕翻译成其他语言。它在
-Windows 上有窗口版（`SubPilotGUI.exe`）和命令行版（`SubPilot.exe`）。
+SubPilot 把英文字幕翻译成其他语言：可以使用你自己的 AI 服务 API key，也可以
+使用预付余额、不需要 API key（订阅模式，仅限窗口版）。它在 Windows 上有窗口版（`SubPilotGUI.exe`）和命令行版（`SubPilot.exe`）。
 
-0.10 版是给少数试用者的早期预览版，非常欢迎反馈（见下方"反馈"）。
+0.11 版新增订阅模式，购买尚未开放。非常欢迎反馈（见下方"反馈"）。
 
 ### 下载
 
@@ -102,20 +107,22 @@ Windows 上有窗口版（`SubPilotGUI.exe`）和命令行版（`SubPilot.exe`�
   已附带 FFmpeg（LGPL）。
 - **`SubPilot-<版本>-windows-x64-standard.zip`**：体积较小。字幕文件可直接
   使用；处理视频文件需要自行放入 FFmpeg。
-- **`SubPilot-<版本>-windows-x64-cli-free.zip`**：只有命令行版，没有窗口。启动
-  `SubPilot.exe`，按包内的 `QUICKSTART.zh-CN.txt` 操作；下面的步骤只适用于另外
-  两个版本。
+- **`SubPilot-<版本>-windows-x64-cli-free.zip`**：只有命令行版，只有免费模式。
+  没有窗口、不需要账户、没有购买内容。启动 `SubPilot.exe`，按包内的
+  `QUICKSTART.zh-CN.txt` 操作。
 
 发布页列出了每个 zip 的 SHA-256。在 PowerShell 中核对下载文件：
-`Get-FileHash .\SubPilot-0.10.1-windows-x64-ffmpeg.zip`
+`Get-FileHash .\SubPilot-0.11.0-windows-x64-ffmpeg.zip`
 
 ### 使用前准备
 
 - Windows 10 或 11，64 位。
-- 以下任一服务的 API key：Google Gemini、OpenAI、xAI Grok、DeepSeek 或
+- 免费模式需要以下任一服务的 API key：Google Gemini、OpenAI、xAI Grok、DeepSeek 或
   Anthropic Claude。费用由服务商向你的 key 收取，部分服务有免费额度。
 
 ### 开始使用
+
+`cli-free` 版请看包内的 `QUICKSTART.zh-CN.txt`，以下步骤只适用于另外两个版本。
 
 1. 把整个文件夹解压到你有写入权限的位置，例如 `Documents\SubPilot`。不要只
    复制某个程序文件。
@@ -138,7 +145,8 @@ FFmpeg、停止与续传、命令行版，以及 API key 的保存方式，请�
 - 遇到每分钟请求次数限制时会自动等待。
 - AI 无法翻译的少数几行会保留英文，并在结束时列出。
 - 字幕文件中格式错误的条目会被跳过，其余照常翻译，结束时列出所在行号。
-- 字幕文本会发送给你选择的 AI 服务。API key 保存在程序旁边的 `data` 文件夹
+- 免费模式下，字幕文本会发送给你选择的 AI 服务。订阅模式下，字幕文本会发送到
+  SubPilot 服务器，由它转给 AI 服务，译文会保存在服务器上。API key 保存在程序旁边的 `data` 文件夹
   中；不要分享或上传这个文件夹。
 - 每次开始任务时，SubPilot 会从 SubPilot 服务器下载当前的模型设置，这个请求
   不发送任何内容；下载失败时使用上次保存的或内置的设置。
