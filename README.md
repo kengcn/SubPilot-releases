@@ -17,6 +17,9 @@ Get the latest zip from [Releases](https://github.com/kengcn/SubPilot-releases/r
   video files. Includes FFmpeg (LGPL).
 - **`SubPilot-<version>-windows-x64-standard.zip`**: smaller. Subtitle
   files work as is; for video files, add FFmpeg yourself.
+- **`SubPilot-<version>-windows-x64-cli-free.zip`**: the command-line
+  version alone, without a window. Start `SubPilot.exe` and follow the
+  `QUICKSTART.txt` in the zip; the steps below are for the other two.
 
 The release page lists the SHA-256 of each zip. To check a download in
 PowerShell: `Get-FileHash .\SubPilot-0.10.1-windows-x64-ffmpeg.zip`
@@ -99,6 +102,9 @@ Windows 上有窗口版（`SubPilotGUI.exe`）和命令行版（`SubPilot.exe`�
   已附带 FFmpeg（LGPL）。
 - **`SubPilot-<版本>-windows-x64-standard.zip`**：体积较小。字幕文件可直接
   使用；处理视频文件需要自行放入 FFmpeg。
+- **`SubPilot-<版本>-windows-x64-cli-free.zip`**：只有命令行版，没有窗口。启动
+  `SubPilot.exe`，按包内的 `QUICKSTART.zh-CN.txt` 操作；下面的步骤只适用于另外
+  两个版本。
 
 发布页列出了每个 zip 的 SHA-256。在 PowerShell 中核对下载文件：
 `Get-FileHash .\SubPilot-0.10.1-windows-x64-ffmpeg.zip`
