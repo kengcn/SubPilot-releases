@@ -21,11 +21,12 @@ Get the latest zip from [Releases](https://github.com/kengcn/SubPilot-releases/r
   video files. Includes FFmpeg (LGPL).
 - **`SubPilot-<version>-windows-x64-standard.zip`**: smaller. Subtitle
   files work as is; for video files, add FFmpeg yourself.
-- **`SubPilot-<version>-windows-x64-free.zip`**: your own API key, or
-  free on your computer. No account, nothing to buy. For video files, add FFmpeg yourself.
+
+Neither needs an account or a purchase: use your own API key, or translate
+free on your computer. Only Subscription mode asks you to sign in and pay.
 
 The release page lists the SHA-256 of each zip. To check a download in
-PowerShell: `Get-FileHash .\SubPilot-0.14.0-windows-x64-ffmpeg.zip`
+PowerShell: `Get-FileHash .\SubPilot-0.14.1-windows-x64-ffmpeg.zip`
 
 ## You need
 
@@ -118,11 +119,12 @@ SubPilot 把字幕翻译成 20 种语言：可以用你自己的 AI 服务 API k
   已附带 FFmpeg（LGPL）。
 - **`SubPilot-<版本>-windows-x64-standard.zip`**：体积较小。字幕文件可直接
   使用；处理视频文件需要自行放入 FFmpeg。
-- **`SubPilot-<版本>-windows-x64-free.zip`**：用自己的 API key，或在本机免费翻译。不需要账户，
-  没有购买内容。处理视频文件需要自行放入 FFmpeg。
+
+两种都可以不登录、不购买：用你自己的 API key，或者在本机免费翻译。只有订购模式才需要登录
+和付款。
 
 发布页列出了每个 zip 的 SHA-256。在 PowerShell 中核对下载文件：
-`Get-FileHash .\SubPilot-0.14.0-windows-x64-ffmpeg.zip`
+`Get-FileHash .\SubPilot-0.14.1-windows-x64-ffmpeg.zip`
 
 ### 使用前准备
 
