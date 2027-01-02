@@ -2,9 +2,10 @@
 
 [中文说明](#中文说明)
 
-SubPilot translates English subtitles into 20 languages with an AI provider
-of your choice, using your own API key, or with a prepaid balance and no API
-key (Subscription mode). It runs on Windows and opens in your browser. The
+SubPilot translates subtitles into 20 languages with an AI provider of your
+choice, using your own API key, or with a prepaid balance and no API key
+(Subscription mode). It can also translate English subtitles free on your own
+computer, without a key or an account (experimental). It runs on Windows and opens in your browser. The
 page comes from the program on your own computer; it is not a website.
 
 The page is in English, Japanese, Simplified Chinese and Traditional Chinese.
@@ -20,15 +21,17 @@ Get the latest zip from [Releases](https://github.com/kengcn/SubPilot-releases/r
   video files. Includes FFmpeg (LGPL).
 - **`SubPilot-<version>-windows-x64-standard.zip`**: smaller. Subtitle
   files work as is; for video files, add FFmpeg yourself.
-- **`SubPilot-<version>-windows-x64-free.zip`**: your own API key only. No
-  account, nothing to buy. For video files, add FFmpeg yourself.
+- **`SubPilot-<version>-windows-x64-free.zip`**: your own API key, or
+  free on your computer. No account, nothing to buy. For video files, add FFmpeg yourself.
 
 The release page lists the SHA-256 of each zip. To check a download in
-PowerShell: `Get-FileHash .\SubPilot-0.13.0-windows-x64-ffmpeg.zip`
+PowerShell: `Get-FileHash .\SubPilot-0.14.0-windows-x64-ffmpeg.zip`
 
 ## You need
 
 - Windows 10 or 11, 64-bit, with a browser such as Edge, Chrome or Firefox.
+- To translate on this computer: nothing else. SubPilot asks before it
+  downloads the language files (about 47 MB the first time).
 - To use your own key: an API key from Google Gemini, OpenAI, xAI Grok, DeepSeek or
   Anthropic Claude. The provider bills your key; some offer a free tier.
 
@@ -40,7 +43,7 @@ PowerShell: `Get-FileHash .\SubPilot-0.13.0-windows-x64-ffmpeg.zip`
    Windows may show "Windows protected your PC": choose "More info",
    then "Run anyway". The page opens in your browser.
 3. Drop a subtitle file on the page, or press "Choose a video". Choose the
-   language, and your AI service or "Subscription". Press "Start
+   way to translate and the language. Press "Start
    translating".
 4. The translation is saved as `<file name>.<language>.srt`, by default
    in `data\outbox`, for example `Movie.zh-CN.srt`.
@@ -58,10 +61,16 @@ your API key is stored. Please read one first.
   (for example a used-up quota or a rejected key) continues without
   translating finished parts again. Closing the page does not stop it.
 - Per-minute rate limits are waited out automatically.
-- A few lines the AI cannot translate are kept in English and listed
+- A few lines the AI cannot translate are left untranslated and listed
   at the end.
 - A malformed entry in a subtitle file is skipped; the rest is
   translated and the skipped lines are listed at the end.
+- Translating on this computer uses TinyTranslate, a small open-source model.
+  It works only from English, and the quality is not guaranteed: in our trial
+  about one line in six was clearly wrong. Nothing is sent anywhere.
+- Subtitle files may be in another language than English when an AI service
+  translates; English is tested the most. From a video SubPilot takes only
+  English subtitles.
 - With your own key, subtitle text is sent to the AI provider you choose. In
   Subscription mode it goes to the SubPilot server, which passes it to
   an AI provider and stores the translation. Your API key and
@@ -93,8 +102,9 @@ The SubPilot source code is not public.
 
 ## 中文说明
 
-SubPilot 把英文字幕翻译成 20 种语言：可以用你自己的 AI 服务 API key，也可以用预付余额、
-不需要 API key（订购模式）。它在 Windows 上运行，在浏览器里使用；页面来自你自己电脑上的
+SubPilot 把字幕翻译成 20 种语言：可以用你自己的 AI 服务 API key，也可以用预付余额、
+不需要 API key（订购模式）。英文字幕还可以在自己电脑上免费翻译，不用 key，也不用账户
+（实验版）。它在 Windows 上运行，在浏览器里使用；页面来自你自己电脑上的
 程序，不是网站。
 
 页面有英文、日文、简体中文和繁体中文。订购模式用邮箱登录后一次性购买，0.99 美元起
@@ -108,15 +118,16 @@ SubPilot 把英文字幕翻译成 20 种语言：可以用你自己的 AI 服务
   已附带 FFmpeg（LGPL）。
 - **`SubPilot-<版本>-windows-x64-standard.zip`**：体积较小。字幕文件可直接
   使用；处理视频文件需要自行放入 FFmpeg。
-- **`SubPilot-<版本>-windows-x64-free.zip`**：只能用自己的 API key。不需要账户，
+- **`SubPilot-<版本>-windows-x64-free.zip`**：用自己的 API key，或在本机免费翻译。不需要账户，
   没有购买内容。处理视频文件需要自行放入 FFmpeg。
 
 发布页列出了每个 zip 的 SHA-256。在 PowerShell 中核对下载文件：
-`Get-FileHash .\SubPilot-0.13.0-windows-x64-ffmpeg.zip`
+`Get-FileHash .\SubPilot-0.14.0-windows-x64-ffmpeg.zip`
 
 ### 使用前准备
 
 - Windows 10 或 11，64 位，以及 Edge、Chrome 或 Firefox 等浏览器。
+- 本机翻译不需要别的准备。第一次使用时，SubPilot 会先问你，再下载语言文件（约 47 MB）。
 - 用自己的 key 时，需要以下任一服务的 API key：Google Gemini、OpenAI、xAI Grok、DeepSeek 或
   Anthropic Claude。费用由服务商向你的 key 收取，部分服务有免费额度。
 
@@ -126,7 +137,7 @@ SubPilot 把英文字幕翻译成 20 种语言：可以用你自己的 AI 服务
    复制程序文件。
 2. 双击 `SubPilot.exe`。SubPilot 暂未做代码签名，Windows 可能提示"Windows
    已保护你的电脑"：点"更多信息"，再点"仍要运行"。页面会在浏览器里打开。
-3. 把字幕文件拖到页面上，或点"选择视频"。选择语言，以及 AI 服务或"订购"，
+3. 把字幕文件拖到页面上，或点"选择视频"。选择翻译方式和语言，
    再点"开始翻译"。
 4. 译文保存为 `<文件名>.<语言>.srt`，默认在 `data\outbox`，例如
    `Movie.zh-CN.srt`。
@@ -141,8 +152,12 @@ FFmpeg、停止与继续、以前的版本，以及 API key 的保存方式，�
 - 进度随时保存。被停止或关闭的任务（例如额度用完、key 被拒绝）可以接着翻译，
   已完成的部分不会重新翻译。关掉页面不会停止翻译。
 - 遇到每分钟请求次数限制时会自动等待。
-- AI 无法翻译的少数几行会保留英文，并在结束时列出。
+- AI 无法翻译的少数几行会保留原文，并在结束时列出。
 - 字幕文件中格式错误的条目会被跳过，其余照常翻译，结束时列出所在行号。
+- 本机翻译用的是开源小模型 TinyTranslate，只能翻译英文字幕，不保证质量：我们试翻时，大约
+  六分之一的句子意思明显不对。字幕不会上传。
+- 由 AI 服务翻译时，字幕文件也可以是英文以外的语言，但英文测试得最多。从视频里只读取
+  英文字幕。
 - 用自己的 key 时，字幕文本会发送给你选择的 AI 服务。订购模式下，字幕文本会发送到
   SubPilot 服务器，由它转给 AI 服务，译文会保存在服务器上。API key 和登录信息
   保存在程序旁边的 `data` 文件夹中，由 Windows 按你的 Windows 账户加密；仍请不要分享或上传
